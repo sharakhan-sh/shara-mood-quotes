@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood Motivation App</title>
+</head>
+<body>
+
+    <h1>Mood Motivation App </h1>
+
+    <select id="mood">
+        <option value="happy">Happy</option>
+        <option value="sad">Sad</option>
+        <option value="tired">Tired</option>
+        <option value="motivated">Motivated</option>
+        <option value="angry">Angry</option>
+    </select>
+
+    <button onclick="getQuote()">Get Quote</button>
+
+    <p id="result"></p>
+
+    <script>
+        async function getQuote() {
+
+            let mood = document.getElementById("mood").value;
+
+            let response = await fetch(
+                "https://mood-quote-api-1.onrender.com/mood/" + mood
+            );
+
+            let data = await response.json();
+
+            document.getElementById("result").innerHTML =
+                data.quote || data.message;
+        }
+    </script>
+
+</body>
+</html>
